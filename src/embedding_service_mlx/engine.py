@@ -15,8 +15,8 @@ import mlx.nn as nn
 from huggingface_hub import snapshot_download
 from transformers import AutoTokenizer
 
-from config import settings
-from metrics import collector
+from .config import settings
+from .metrics import collector
 
 logger = logging.getLogger(__name__)
 

@@ -9,10 +9,10 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from pydantic import BaseModel
 
-from config import settings
-from dashboard import get_dashboard_html
-from engine import engine
-from metrics import collector, ring_handler
+from .config import settings
+from .dashboard import get_dashboard_html
+from .engine import engine
+from .metrics import collector, ring_handler
 
 logging.basicConfig(
     level=logging.INFO,
@@ -259,7 +259,7 @@ if __name__ == "__main__":
 
     server = uvicorn.Server(
         uvicorn.Config(
-            "main:app",
+            "embedding_service_mlx.main:app",
             host=settings.host,
             port=settings.port,
             log_level="info",

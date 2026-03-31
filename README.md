@@ -25,7 +25,7 @@ A high-performance, OpenAI-compatible embedding server running natively on Apple
 uv sync
 
 # Start server (default model: Jina v5 small)
-uv run python main.py
+uv run python -m embedding_service_mlx.main
 
 # Or use the convenience script
 ./run.sh
@@ -70,10 +70,10 @@ Just change the `MODEL_ID` environment variable:
 
 ```bash
 # Jina v5
-MODEL_ID=jinaai/jina-embeddings-v5-text-small-retrieval-mlx uv run python main.py
+MODEL_ID=jinaai/jina-embeddings-v5-text-small-retrieval-mlx uv run python -m embedding_service_mlx.main
 
 # Any other MLX embedding model from HuggingFace
-MODEL_ID=your-org/your-mlx-embedding-model uv run python main.py
+MODEL_ID=your-org/your-mlx-embedding-model uv run python -m embedding_service_mlx.main
 ```
 
 The engine automatically:
@@ -135,7 +135,7 @@ cp .env.example .env
 Disabled by default. To enable:
 
 ```bash
-API_KEY=your-secret-key uv run python main.py
+API_KEY=your-secret-key uv run python -m embedding_service_mlx.main
 ```
 
 Client usage:
@@ -173,13 +173,13 @@ HTTP requests (FastAPI async)
 
 ```bash
 # Basic performance test
-uv run python bench.py
+uv run python tests/bench.py
 
 # Full test suite (functional + boundary + stress)
-uv run python test_full.py
+uv run python tests/test_full.py
 
 # 5-minute mixed load stability test
-uv run python stress_5min.py --duration 300
+uv run python tests/stress_5min.py --duration 300
 ```
 
 ## Requirements
@@ -191,18 +191,22 @@ uv run python stress_5min.py --duration 300
 ## Project Structure
 
 ```
-mlx-embedding-server/
-├── main.py             # FastAPI app + routes + Swagger
-├── engine.py           # Universal inference engine (model discovery, batching)
-├── config.py           # Environment-based configuration
-├── metrics.py          # Metrics collector + Prometheus export + log ring buffer
-├── dashboard.py        # Embedded HTML dashboard
-├── bench.py            # Performance benchmark
-├── test_full.py        # Full test suite (93 tests)
-├── stress_5min.py      # Stability stress test
-├── pyproject.toml      # uv dependency management
-├── .env.example        # Configuration template
-└── run.sh              # Quick start script
+embedding-service-mlx/
+├── src/
+│   └── embedding_service_mlx/
+│       ├── __init__.py
+│       ├── main.py         # FastAPI app + routes + Swagger
+│       ├── engine.py       # Universal inference engine (model discovery, batching)
+│       ├── config.py       # Environment-based configuration
+│       ├── metrics.py      # Metrics collector + Prometheus export + log ring buffer
+│       └── dashboard.py    # Embedded HTML dashboard
+├── tests/
+│   ├── bench.py            # Performance benchmark
+│   ├── test_full.py        # Full test suite (93 tests)
+│   └── stress_5min.py      # Stability stress test
+├── pyproject.toml          # uv dependency management
+├── .env.example            # Configuration template
+└── run.sh                  # Quick start script
 ```
 
 ## License

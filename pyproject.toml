@@ -13,8 +13,11 @@ dependencies = [
     "httpx>=0.28.0",
 ]
 
+[project.scripts]
+mlx-embedding-server = "embedding_service_mlx.main:app"
+
 [tool.hatch.build.targets.wheel]
-packages = ["."]
+packages = ["src/embedding_service_mlx"]
 
 [build-system]
 requires = ["hatchling"]

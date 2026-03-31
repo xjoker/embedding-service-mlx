@@ -25,7 +25,7 @@ Apple Silicon 原生高性能通用向量推理服务，基于 [MLX](https://git
 uv sync
 
 # 启动服务（默认模型：Jina v5 small）
-uv run python main.py
+uv run python -m embedding_service_mlx.main
 
 # 或使用启动脚本
 ./run.sh
@@ -70,10 +70,10 @@ curl http://localhost:9100/v1/embeddings \
 
 ```bash
 # Jina v5
-MODEL_ID=jinaai/jina-embeddings-v5-text-small-retrieval-mlx uv run python main.py
+MODEL_ID=jinaai/jina-embeddings-v5-text-small-retrieval-mlx uv run python -m embedding_service_mlx.main
 
 # 任意 HuggingFace 上的 MLX embedding 模型
-MODEL_ID=your-org/your-mlx-embedding-model uv run python main.py
+MODEL_ID=your-org/your-mlx-embedding-model uv run python -m embedding_service_mlx.main
 ```
 
 引擎自动完成：
@@ -135,7 +135,7 @@ cp .env.example .env
 默认关闭。开启方式：
 
 ```bash
-API_KEY=your-secret-key uv run python main.py
+API_KEY=your-secret-key uv run python -m embedding_service_mlx.main
 ```
 
 客户端调用：
@@ -173,13 +173,13 @@ HTTP 请求 (FastAPI async)
 
 ```bash
 # 基础性能测试
-uv run python bench.py
+uv run python tests/bench.py
 
 # 全功能测试（功能 + 边界 + 压力，93 项）
-uv run python test_full.py
+uv run python tests/test_full.py
 
 # 5 分钟混合负载稳定性测试
-uv run python stress_5min.py --duration 300
+uv run python tests/stress_5min.py --duration 300
 ```
 
 ## 环境要求
@@ -191,18 +191,22 @@ uv run python stress_5min.py --duration 300
 ## 项目结构
 
 ```
-mlx-embedding-server/
-├── main.py             # FastAPI 入口 + 路由 + Swagger
-├── engine.py           # 通用推理引擎（模型发现、动态 batching）
-├── config.py           # 环境变量配置
-├── metrics.py          # 指标收集 + Prometheus 导出 + 日志环形缓冲
-├── dashboard.py        # 内嵌 HTML 仪表盘
-├── bench.py            # 性能测试脚本
-├── test_full.py        # 全功能测试（93 项）
-├── stress_5min.py      # 稳定性压力测试
-├── pyproject.toml      # uv 依赖管理
-├── .env.example        # 配置模板
-└── run.sh              # 一键启动脚本
+embedding-service-mlx/
+├── src/
+│   └── embedding_service_mlx/
+│       ├── __init__.py
+│       ├── main.py         # FastAPI 入口 + 路由 + Swagger
+│       ├── engine.py       # 通用推理引擎（模型发现、动态 batching）
+│       ├── config.py       # 环境变量配置
+│       ├── metrics.py      # 指标收集 + Prometheus 导出 + 日志环形缓冲
+│       └── dashboard.py    # 内嵌 HTML 仪表盘
+├── tests/
+│   ├── bench.py            # 性能测试脚本
+│   ├── test_full.py        # 全功能测试（93 项）
+│   └── stress_5min.py      # 稳定性压力测试
+├── pyproject.toml          # uv 依赖管理
+├── .env.example            # 配置模板
+└── run.sh                  # 一键启动脚本
 ```
 
 ## 许可证
