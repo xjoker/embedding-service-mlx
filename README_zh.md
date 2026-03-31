@@ -69,12 +69,20 @@ curl http://localhost:9100/v1/embeddings \
 修改 `MODEL_ID` 环境变量即可：
 
 ```bash
-# Jina v5
+# HuggingFace 模型 ID
 MODEL_ID=jinaai/jina-embeddings-v5-text-small-retrieval-mlx uv run python -m embedding_service_mlx.main
 
 # 任意 HuggingFace 上的 MLX embedding 模型
 MODEL_ID=your-org/your-mlx-embedding-model uv run python -m embedding_service_mlx.main
+
+# 本地模型路径（绝对路径）
+MODEL_ID=/Users/you/models/my-embedding-model uv run python -m embedding_service_mlx.main
 ```
+
+### 模型存储
+
+- **HuggingFace ID**：模型下载后缓存在 `~/.cache/huggingface/hub/`（目录格式：`models--<org>--<name>`）。首次运行自动下载，后续使用缓存。
+- **本地路径**：将绝对路径直接作为 `MODEL_ID` 传入。目录下需包含 `model.py`、`config.json` 和 `*.safetensors` 文件。
 
 引擎自动完成：
 - 从 `model.py` 发现模型类（优先含 "Embedding" 的类）

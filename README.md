@@ -69,12 +69,20 @@ curl http://localhost:9100/v1/embeddings \
 Just change the `MODEL_ID` environment variable:
 
 ```bash
-# Jina v5
+# HuggingFace model ID
 MODEL_ID=jinaai/jina-embeddings-v5-text-small-retrieval-mlx uv run python -m embedding_service_mlx.main
 
 # Any other MLX embedding model from HuggingFace
 MODEL_ID=your-org/your-mlx-embedding-model uv run python -m embedding_service_mlx.main
+
+# Local model path (absolute path)
+MODEL_ID=/Users/you/models/my-embedding-model uv run python -m embedding_service_mlx.main
 ```
+
+### Model Storage
+
+- **HuggingFace ID**: Models are downloaded and cached at `~/.cache/huggingface/hub/` (format: `models--<org>--<name>`). First run downloads automatically; subsequent runs use the cache.
+- **Local path**: Pass an absolute path directly as `MODEL_ID`. The directory must contain `model.py`, `config.json`, and `*.safetensors` files.
 
 The engine automatically:
 - Discovers the model class from `model.py`
